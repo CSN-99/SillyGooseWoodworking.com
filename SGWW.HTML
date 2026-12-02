@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Silly Goose Woodworking | Handcrafted Woodwork & Laser Engravings</title>
-  <meta name="description" content="Handcrafted wooden lanterns, interchangeable faceplates, custom coasters, dice boxes, and laser engravings by Silly Goose Woodworking.">
+  <title>Silly Goose Woodworking | D&amp;D &amp; Fantasy Laser Engravings &amp; 3D Prints</title>
+  <meta name="description" content="Custom D&D and Fantasy laser cut woodwork, engraved tiles and glass, lanterns, DM screens, dice towers, storage boxes, and 3D printed tabletop gear by Silly Goose Woodworking.">
 
   <!-- =================================================================
        FONTS (Space Grotesk + Plus Jakarta Sans)
@@ -16,15 +16,14 @@
   <style>
     /* =================================================================
        STYLE GUIDE DESIGN TOKENS
-       Adjust brand colors, font rules, and spacing here.
     ================================================================== */
     :root {
       --bg-primary: #fafafa;
       --bg-secondary: #ffffff;
       --text-main: #111111;
-      --text-muted: #666666;
+      --text-muted: #555555;
       --accent-wood: #d4a373;        /* Warm Timber Accent */
-      --accent-wood-hover: #c39262;  /* Darker Timber for hover states */
+      --accent-wood-hover: #b88655;  /* Darker Timber for hover states */
       --border-color: #e5e5e5;
       
       --font-display: 'Space Grotesk', sans-serif;
@@ -35,6 +34,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -50,9 +53,8 @@
       transition: color 0.2s ease;
     }
 
-    /* Container */
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 3rem 1.5rem;
     }
@@ -69,7 +71,7 @@
     }
 
     .navbar {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -155,19 +157,8 @@
       background-color: rgba(0, 0, 0, 0.05);
     }
 
-    .btn-outline-etsy {
-      background-color: transparent;
-      color: var(--accent-wood) !important;
-      border: 1px solid var(--accent-wood);
-    }
-
-    .btn-outline-etsy:hover {
-      background-color: var(--accent-wood);
-      color: #ffffff !important;
-    }
-
     .btn-sm {
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       font-size: 0.85rem;
     }
 
@@ -177,13 +168,24 @@
     .hero {
       background-color: var(--bg-secondary);
       border-bottom: 1px solid var(--border-color);
-      padding: 5rem 1.5rem;
+      padding: 4.5rem 1.5rem;
       text-align: center;
     }
 
     .hero-content {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-wood-hover);
+      margin-bottom: 0.75rem;
     }
 
     .hero h1 {
@@ -210,15 +212,15 @@
     }
 
     /* =================================================================
-       SECTION HEADINGS
+       SECTION HEADINGS & FILTERS
     ================================================================== */
     .section-header {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.5px;
       border-bottom: 2px solid var(--text-main);
@@ -233,6 +235,37 @@
       margin-top: 0.5rem;
     }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background-color: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-secondary);
+    }
+
     /* =================================================================
        ABOUT SECTION
     ================================================================== */
@@ -240,10 +273,10 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 2.5rem;
+      padding: 2.25rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-      font-size: 1.1rem;
-      line-height: 1.8;
+      font-size: 1.05rem;
+      line-height: 1.75;
       color: var(--text-muted);
     }
 
@@ -251,12 +284,16 @@
       color: var(--text-main);
     }
 
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
     /* =================================================================
-       COLLECTION / CARDS
+       COLLECTION / CARDS & CAROUSEL
     ================================================================== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 2rem;
     }
 
@@ -270,30 +307,180 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .card.hidden {
+      display: none;
+    }
+
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
     }
 
-    .card-img-wrapper {
+    /* Carousel Container */
+    .carousel {
       position: relative;
       width: 100%;
-      height: 240px;
-      background-color: #f0f0f0;
+      height: 245px;
+      background-color: #f3f1ed;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    .card-img {
+    .carousel-slides {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.45s ease-in-out;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
+    /* Clean Placeholder Styling before photos are added */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #f5f2eb 0%, #ebe5d8 100%);
+      color: #5c5346;
+    }
+
+    .photo-placeholder svg {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 0.6rem;
+      stroke: var(--accent-wood-hover);
+      opacity: 0.85;
+    }
+
+    .placeholder-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .placeholder-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Carousel Controls */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(17, 17, 17, 0.72);
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+      z-index: 5;
+    }
+
+    .carousel:hover .carousel-btn,
+    .carousel:focus-within .carousel-btn {
+      opacity: 1;
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--accent-wood-hover);
+    }
+
+    .carousel-btn.prev {
+      left: 10px;
+    }
+
+    .carousel-btn.next {
+      right: 10px;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+      background: rgba(17, 17, 17, 0.45);
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background-color: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .carousel.single-slide .carousel-btn,
+    .carousel.single-slide .carousel-dots {
+      display: none;
+    }
+
+    /* Card Content */
     .card-body {
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
+    }
+
+    .card-category {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-wood-hover);
+      margin-bottom: 0.3rem;
     }
 
     .card-title {
@@ -324,7 +511,7 @@
       color: var(--text-muted);
       padding: 0.25rem 0.6rem;
       border-radius: 4px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -403,6 +590,7 @@
     }
 
     .contact-form input,
+    .contact-form select,
     .contact-form textarea {
       width: 100%;
       padding: 0.75rem 1rem;
@@ -416,6 +604,7 @@
     }
 
     .contact-form input:focus,
+    .contact-form select:focus,
     .contact-form textarea:focus {
       outline: none;
       border-color: var(--accent-wood);
@@ -443,7 +632,6 @@
       font-size: 0.9rem;
     }
 
-    /* Responsive */
     @media (max-width: 768px) {
       .hero h1 {
         font-size: 2rem;
@@ -466,7 +654,6 @@
   <header>
     <nav class="navbar">
       <a href="#" class="brand-link">
-        <!-- Reconstructed Vector Logo Mark -->
         <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
           <circle cx="100" cy="100" r="95" fill="none" stroke="#111111" stroke-width="4"/>
           <circle cx="100" cy="100" r="82" fill="none" stroke="#111111" stroke-width="1.5"/>
@@ -490,9 +677,7 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#collection">Collection</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <!-- INSTRUCTION: Update this link with your actual Etsy URL when ready -->
-        <li><a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-etsy btn-sm">Etsy Shop (Coming Soon)</a></li>
+        <li><a href="#contact" class="btn btn-primary btn-sm">Request Custom Order</a></li>
       </ul>
     </nav>
   </header>
@@ -502,11 +687,12 @@
   ================================================================== -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Handcrafted Woodwork, Custom Lanterns &amp; Laser Engravings</h1>
-      <p>Artisan-crafted wooden lanterns with interchangeable faceplates, custom coasters, dice boxes, and laser engravings built with precision and care.</p>
+      <span class="hero-eyebrow">Custom Tabletop, Fantasy &amp; Workshop Creations</span>
+      <h1>D&amp;D &amp; Fantasy Laser Engravings, Custom Woodwork &amp; 3D Prints</h1>
+      <p>From interchangeable wooden lanterns, custom DM screens, and dice storage boxes to etched ceramic tiles, glassware, and 3D-printed tabletop gear—built to order for your favorite character, Game Master, or dice goblin.</p>
       <div class="hero-actions">
-        <a href="#collection" class="btn btn-primary">View Collection</a>
-        <a href="#contact" class="btn btn-secondary">Request Custom Order</a>
+        <a href="#collection" class="btn btn-primary">Explore the Collection</a>
+        <a href="#contact" class="btn btn-secondary">Start a Custom Build</a>
       </div>
     </div>
   </section>
@@ -522,98 +708,508 @@
         <h2 class="section-title">01. About Silly Goose Woodworking</h2>
       </div>
       <div class="about-card">
-        <p>Welcome to <strong>Silly Goose Woodworking</strong>! ! We specialize in handcrafted wooden lanterns, featuring seasonal and custom interchangeable faceplates. We also craft home decor, custom coasters, gift card ornaments, boxes for keepsakes or any occasion. Every piece is crafted with care, combining quality woodworking with precision laser cutting and engraving.  We would love to make something for you!</p>
-<br>   
-<p>Custom orders are handled through email, while our suite of standard products is available through our ETSY shop</p>
+        <p>Welcome to <strong>Silly Goose Woodworking</strong>! We specialize in custom <strong>D&amp;D and fantasy-themed laser cutting, engraving, woodworking, and 3D printing</strong>. Every piece is made to order and tailored to your campaign—whether you want your character's crest on a dice box, custom class icons etched onto slate or ceramic tile, a personalized DM screen, or a glowing 3D-printed lightbox for your game room.</p>
+        <p>Every item can be customized for your favorite player character, Dungeon Master / Game Master, or resident dice goblin. Reach out directly through the inquiry form below with your theme, text, or artwork ideas to get started.</p>
       </div>
     </section>
 
     <!-- COLLECTION SECTION -->
     <section id="collection" style="margin-bottom: 4rem;">
       <div class="section-header">
-        <h2 class="section-title">02. Handcrafted Collection</h2>
-        <p class="section-subtitle">Browse our signature handcrafted items and custom laser designs.</p>
+        <h2 class="section-title">02. Custom Collection</h2>
+        <p class="section-subtitle">All items are custom made to order. Use the arrows on any item card to browse multiple angles and styles.</p>
+      </div>
+
+      <!-- Category Filter Controls -->
+      <div class="filter-bar" role="group" aria-label="Filter collection by category">
+        <button class="filter-btn active" data-filter="all">All Creations (12)</button>
+        <button class="filter-btn" data-filter="tabletop">D&amp;D &amp; Tabletop</button>
+        <button class="filter-btn" data-filter="laser">Laser Wood, Tile &amp; Glass</button>
+        <button class="filter-btn" data-filter="3dprint">3D Printed Gear</button>
       </div>
 
       <div class="grid">
 
         <!-- =================================================================
-             ITEM 1: WOODEN LANTERNS
-             To update the image, replace the 'src' link below.
+             1. WOODEN LANTERNS
+             HOW TO ADD MORE PHOTOS TO ANY CAROUSEL:
+             Copy a <div class="carousel-slide">...</div> block inside .carousel-slides
+             and replace the placeholder div with:
+             <img src="YOUR_IMAGE_PATH.jpg" alt="Description">
+             The carousel arrows and dots automatically adapt to the number of slides!
         ================================================================== -->
-        <article class="card">
-          <div class="card-img-wrapper">
-            <img src="https://drive.google.com/thumbnail?id=10IU7DZhFSRmgkavq5T6JYBAiBpjsCRak&sz=w800" 
-                 alt="Custom Wooden Lantern" 
-                 class="card-img" 
-                 onerror="this.src='https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80'">
+        <article class="card" data-category="tabletop laser">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <img src="https://drive.google.com/thumbnail?id=10IU7DZhFSRmgkavq5T6JYBAiBpjsCRak&sz=w800"
+                     alt="Custom Wooden Lantern"
+                     onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'><span class=\'placeholder-title\'>Wooden Lanterns</span><span class=\'placeholder-sub\'>Photo 1 coming soon</span></div>'">
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Interchangeable Faceplates</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
           </div>
           <div class="card-body">
-            <h3 class="card-title">1. Custom Wooden Lanterns &amp; Faceplates</h3>
-            <p class="card-text">Our signature wooden lanterns feature interchangeable faceplates for every occasion. Choose from Halloween, Christmas, Easter, and D&amp;D / Tabletop RPG themes, or request your own custom theme!</p>
+            <span class="card-category">Woodwork &amp; Laser Cut</span>
+            <h3 class="card-title">Custom Wooden Lanterns &amp; Faceplates</h3>
+            <p class="card-text">Handcrafted wooden lanterns built with swappable laser-cut faceplates. Choose from D&amp;D classes, fantasy tavern motifs, seasonal themes, or custom character artwork.</p>
             <div class="tag-container">
-              <span class="tag">Halloween</span>
-              <span class="tag">Christmas</span>
-              <span class="tag">Tabletop RPG</span>
-              <span class="tag">Custom</span>
+              <span class="tag">Swappable Panels</span>
+              <span class="tag">D&amp;D &amp; Seasonal</span>
+              <span class="tag">Custom Art</span>
             </div>
             <div class="card-actions">
-              <a href="#contact" class="btn btn-primary btn-sm">Inquire / Order</a>
-              <!-- INSTRUCTION: Add direct Etsy product link once available -->
-              <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Etsy</a>
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Wooden Lanterns & Faceplates">Customize &amp; Inquire</a>
             </div>
           </div>
         </article>
 
         <!-- =================================================================
-             ITEM 2: COASTERS
-             To update the image, replace the 'src' link below.
+             2. CUSTOM DM SCREENS
         ================================================================== -->
-        <article class="card">
-          <div class="card-img-wrapper">
-            <img src="https://drive.google.com/thumbnail?id=1e-A3GqbvdPxwlsXPtDu2WuS9bfnYWLIw&sz=w800" 
-                 alt="Custom Coasters" 
-                 class="card-img" 
-                 onerror="this.src='https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80'">
+        <article class="card" data-category="tabletop laser">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom DM / GM Screens</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Interior Magnetic Reference Panels</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
           </div>
           <div class="card-body">
-            <h3 class="card-title">2. Custom Engraved Coasters</h3>
-            <p class="card-text">Handcrafted coaster 4-packs made from premium hardwoods with detailed laser engraving and durable protective finishes. Perfect for gifts or personal collections.</p>
+            <span class="card-category">D&amp;D &amp; Tabletop</span>
+            <h3 class="card-title">Custom Engraved DM / GM Screens</h3>
+            <p class="card-text">Multi-panel hardwood Dungeon Master and Game Master screens engraved with campaign maps, dragons, or custom crests, featuring magnetic interior panels for quick rule sheets.</p>
             <div class="tag-container">
               <span class="tag">Hardwood</span>
-              <span class="tag">Laser Engraved</span>
-              <span class="tag">Set of 4</span>
+              <span class="tag">Magnetic Panels</span>
+              <span class="tag">DM / GM Gift</span>
             </div>
             <div class="card-actions">
-              <a href="#contact" class="btn btn-primary btn-sm">Inquire / Order</a>
-              <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Etsy</a>
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Engraved DM / GM Screen">Customize &amp; Inquire</a>
             </div>
           </div>
         </article>
 
         <!-- =================================================================
-             TEMPLATE: ADDING A NEW CARD
-             Copy and paste this card block directly to add more items to your grid.
+             3. LASER CUT DICE TOWERS
         ================================================================== -->
-        <!-- 
-        <article class="card">
-          <div class="card-img-wrapper">
-            <img src="YOUR_IMAGE_URL_HERE" alt="Item Title" class="card-img">
+        <article class="card" data-category="tabletop laser">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Laser-Cut Wooden Dice Towers</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Engraved Tray &amp; Baffles</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
           </div>
           <div class="card-body">
-            <h3 class="card-title">3. New Item Title</h3>
-            <p class="card-text">Item description goes here.</p>
+            <span class="card-category">D&amp;D &amp; Tabletop</span>
+            <h3 class="card-title">Laser-Cut Wooden Dice Towers</h3>
+            <p class="card-text">Precision laser-cut wood dice towers with integrated catch trays. Engraved with class emblems, character names, or fantasy architecture for fair, dramatic rolls.</p>
             <div class="tag-container">
-              <span class="tag">Tag 1</span>
-              <span class="tag">Tag 2</span>
+              <span class="tag">Laser Cut</span>
+              <span class="tag">Catch Tray</span>
+              <span class="tag">Character Name</span>
             </div>
             <div class="card-actions">
-              <a href="#contact" class="btn btn-primary btn-sm">Inquire / Order</a>
-              <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Etsy</a>
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Laser-Cut Wooden Dice Tower">Customize &amp; Inquire</a>
             </div>
           </div>
         </article>
-        -->
+
+        <!-- =================================================================
+             4. DICE STORAGE BOXES
+        ================================================================== -->
+        <article class="card" data-category="tabletop laser">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom Dice Storage Boxes</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Dice Goblin Vaults &amp; Trays</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">D&amp;D &amp; Tabletop</span>
+            <h3 class="card-title">Custom Dice Storage Boxes</h3>
+            <p class="card-text">Keep your favorite polyhedral sets safe in custom engraved wooden vaults and rolling trays—sized for single character sets or sprawling dice goblin hoards.</p>
+            <div class="tag-container">
+              <span class="tag">Dice Vault</span>
+              <span class="tag">Engraved Lid</span>
+              <span class="tag">Dice Goblin</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Dice Storage Box">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             5. CUSTOM TILE ETCHING
+        ================================================================== -->
+        <article class="card" data-category="laser tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom Laser-Etched Tiles</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">High-Contrast Glaze &amp; Color Fill</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Laser Engraving</span>
+            <h3 class="card-title">Custom Ceramic &amp; Slate Tile Etching</h3>
+            <p class="card-text">Crisp, permanent laser-etched ceramic and slate tiles featuring character portraits, fantasy maps, monster art, or campaign crests—ideal for display stands or wall art.</p>
+            <div class="tag-container">
+              <span class="tag">Ceramic &amp; Slate</span>
+              <span class="tag">High Detail</span>
+              <span class="tag">Character Art</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Tile Etching">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             6. CUSTOM GLASS ETCHING
+        ================================================================== -->
+        <article class="card" data-category="laser tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom Glass Etching</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Tavern Mugs, Pint Glasses &amp; Decanters</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Laser Engraving</span>
+            <h3 class="card-title">Custom Laser Glass Etching</h3>
+            <p class="card-text">Frosted, permanent laser engraving on pint glasses, tankards, rocks glasses, and glass panels—personalized with class icons, D20s, guild names, or custom quotes.</p>
+            <div class="tag-container">
+              <span class="tag">Drinkware</span>
+              <span class="tag">Frosted Etch</span>
+              <span class="tag">Party Gifts</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Glass Etching">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             7. MULTI-LAYER WOOD DECOR
+        ================================================================== -->
+        <article class="card" data-category="laser tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Multi-Layer 3D Wood Decor</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Layered Mandalas &amp; Fantasy Scenes</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Laser Cut Wall Art</span>
+            <h3 class="card-title">Multi-Layer Wood Decor</h3>
+            <p class="card-text">Dimensional, stacked laser-cut wood wall art featuring fantasy landscapes, dragons, D20 mandalas, and custom family or campaign crests stained and hand-assembled.</p>
+            <div class="tag-container">
+              <span class="tag">Layered Depth</span>
+              <span class="tag">Hand-Stained</span>
+              <span class="tag">Wall Art</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Multi-Layer Wood Decor">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             8. CUSTOM CLOCKS
+        ================================================================== -->
+        <article class="card" data-category="laser tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom Laser-Cut Wall Clocks</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Fantasy &amp; D20 Timepieces</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Functional Woodwork</span>
+            <h3 class="card-title">Custom Fantasy &amp; Wood Clocks</h3>
+            <p class="card-text">Silent-sweep quartz wall clocks crafted from laser-cut and engraved hardwood—customizable with D&amp;D iconography, tavern signs, or personalized campaign dates.</p>
+            <div class="tag-container">
+              <span class="tag">Silent Movement</span>
+              <span class="tag">Hardwood</span>
+              <span class="tag">Game Room</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Wood Clock">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             9. WOOD & TILE COASTERS
+        ================================================================== -->
+        <article class="card" data-category="laser tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <img src="https://drive.google.com/thumbnail?id=1e-A3GqbvdPxwlsXPtDu2WuS9bfnYWLIw&sz=w800"
+                     alt="Custom Wood and Tile Coasters"
+                     onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'><span class=\'placeholder-title\'>Wood &amp; Tile Coasters</span><span class=\'placeholder-sub\'>Photo 1 coming soon</span></div>'">
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Ceramic Tile &amp; Hardwood Sets</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Tabletop &amp; Home</span>
+            <h3 class="card-title">Custom Wood &amp; Tile Coasters</h3>
+            <p class="card-text">Durable hardwood and cork-backed ceramic tile coaster sets engraved with D&amp;D class symbols, character names, tavern logos, or custom party emblems.</p>
+            <div class="tag-container">
+              <span class="tag">Wood &amp; Tile</span>
+              <span class="tag">Set of 4+</span>
+              <span class="tag">Party Sets</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom Wood & Tile Coasters">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             10. 3D PRINTED LIGHTBOXES
+        ================================================================== -->
+        <article class="card" data-category="3dprint tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">3D Printed LED Lightboxes</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Multi-Color Illuminated Designs</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">3D Printed Gear</span>
+            <h3 class="card-title">3D Printed Lightboxes</h3>
+            <p class="card-text">Vibrant multi-color 3D printed LED lightboxes for your desk, shelf, or gaming table. Custom-made with fantasy crests, D20s, campaign titles, or character icons.</p>
+            <div class="tag-container">
+              <span class="tag">LED Lit</span>
+              <span class="tag">Multi-Color 3D</span>
+              <span class="tag">Desk &amp; Wall</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="3D Printed Lightbox">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             11. 3D PRINTED DICE TOWERS & STANDS
+        ================================================================== -->
+        <article class="card" data-category="3dprint tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">3D Printed Dice Towers &amp; Stands</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Display Stands for Tiles, Books &amp; Gear</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">3D Printed Gear</span>
+            <h3 class="card-title">3D Printed Dice Towers &amp; Display Stands</h3>
+            <p class="card-text">Detailed 3D printed castle and fantasy dice towers alongside custom stands built to display etched tiles, dice sets, rulebooks, controllers, or collectibles.</p>
+            <div class="tag-container">
+              <span class="tag">Dice Towers</span>
+              <span class="tag">Display Stands</span>
+              <span class="tag">Custom Colors</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="3D Printed Dice Tower / Stand">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =================================================================
+             12. CUSTOM 3D PRINT JOBS
+        ================================================================== -->
+        <article class="card" data-category="3dprint tabletop">
+          <div class="carousel" data-autoplay="true">
+            <div class="carousel-slides">
+              <div class="carousel-slide active">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Custom 3D Print Jobs</span>
+                  <span class="placeholder-sub">Photo gallery ready for upload</span>
+                </div>
+              </div>
+              <div class="carousel-slide">
+                <div class="photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span class="placeholder-title">Tabletop Organizers, Terrain &amp; Props</span>
+                  <span class="placeholder-sub">Additional photo slot ready</span>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-btn prev" aria-label="Previous photo">&#10094;</button>
+            <button class="carousel-btn next" aria-label="Next photo">&#10095;</button>
+            <div class="carousel-dots"></div>
+          </div>
+          <div class="card-body">
+            <span class="card-category">On-Demand 3D Printing</span>
+            <h3 class="card-title">Custom 3D Print Jobs</h3>
+            <p class="card-text">Have a model or idea in mind? We handle custom 3D print commissions including board game inserts, tabletop terrain, miniature accessories, and functional organizers.</p>
+            <div class="tag-container">
+              <span class="tag">PLA / PETG</span>
+              <span class="tag">Multi-Color</span>
+              <span class="tag">Custom Orders</span>
+            </div>
+            <div class="card-actions">
+              <a href="#contact" class="btn btn-primary btn-sm inquire-btn" data-item="Custom 3D Print Job">Customize &amp; Inquire</a>
+            </div>
+          </div>
+        </article>
 
       </div>
     </section>
@@ -621,14 +1217,14 @@
     <!-- CONTACT & ORDER INQUIRIES -->
     <section id="contact">
       <div class="section-header">
-        <h2 class="section-title">03. Contact &amp; Custom Orders</h2>
-        <p class="section-subtitle">Reach out directly for custom requests, inquiries, or quotes.</p>
+        <h2 class="section-title">03. Request a Custom Order</h2>
+        <p class="section-subtitle">Tell us about your character, campaign, or custom gift idea.</p>
       </div>
 
       <div class="contact-wrapper">
         <div class="contact-info">
-          <h3>Let's build something unique.</h3>
-          <p>Have an idea for a custom set of lantern faceplates, personalized coasters, or a laser-engraved gift? Send a note and let's bring it to life.</p>
+          <h3>Made to order for your table.</h3>
+          <p>Every item is built and personalized one at a time. Let us know what product type you're looking for, preferred materials or colors, and any character names, classes, or artwork details you'd like included.</p>
           
           <ul class="info-list">
             <li>
@@ -638,23 +1234,15 @@
               </span>
             </li>
             <li>
-              <span class="info-label">Online Store</span>
-              <span class="info-value">
-                <!-- INSTRUCTION: Replace href with your actual Etsy shop link when published -->
-                <a href="https://www.etsy.com" target="_blank" rel="noopener noreferrer">Etsy Storefront (Coming Soon) &rarr;</a>
-              </span>
+              <span class="info-label">Customization Options</span>
+              <span class="info-value">Character Names, Class Icons, Campaign Crests, Custom Text &amp; Colors</span>
             </li>
           </ul>
 
-          <a href="mailto:sillygoosewoodworking@gmail.com" class="btn btn-secondary">Open Default Mail App</a>
+          <a href="mailto:sillygoosewoodworking@gmail.com?subject=Custom%20Order%20Inquiry%20-%20Silly%20Goose%20Woodworking" class="btn btn-secondary">Open Default Mail App</a>
         </div>
 
-        <!-- HTML Form Setup
-             For GitHub Pages hosting, static forms cannot send mail directly without a backend service.
-             You can use Formspree (https://formspree.io) by changing action to your endpoint:
-             action="https://formspree.io/f/YOUR_ENDPOINT_HERE"
-        -->
-        <form class="contact-form" action="mailto:sillygoosewoodworking@gmail.com" method="POST" enctype="text/plain">
+        <form class="contact-form" id="inquiryForm" action="mailto:sillygoosewoodworking@gmail.com" method="POST" enctype="text/plain">
           <div>
             <label for="name">Your Name</label>
             <input type="text" id="name" name="name" placeholder="Jane Doe" required>
@@ -664,10 +1252,28 @@
             <input type="email" id="email" name="email" placeholder="jane@example.com" required>
           </div>
           <div>
-            <label for="message">Project Details</label>
-            <textarea id="message" name="message" placeholder="Describe what you would like made..." required></textarea>
+            <label for="product">Item of Interest</label>
+            <select id="product" name="product">
+              <option value="Custom Wooden Lanterns & Faceplates">Custom Wooden Lanterns &amp; Faceplates</option>
+              <option value="Custom Engraved DM / GM Screen">Custom Engraved DM / GM Screen</option>
+              <option value="Laser-Cut Wooden Dice Tower">Laser-Cut Wooden Dice Tower</option>
+              <option value="Custom Dice Storage Box">Custom Dice Storage Box</option>
+              <option value="Custom Tile Etching">Custom Tile Etching</option>
+              <option value="Custom Glass Etching">Custom Glass Etching</option>
+              <option value="Multi-Layer Wood Decor">Multi-Layer Wood Decor</option>
+              <option value="Custom Wood Clock">Custom Wood Clock</option>
+              <option value="Custom Wood & Tile Coasters">Custom Wood &amp; Tile Coasters</option>
+              <option value="3D Printed Lightbox">3D Printed Lightbox</option>
+              <option value="3D Printed Dice Tower / Stand">3D Printed Dice Tower / Stand</option>
+              <option value="Custom 3D Print Job">Custom 3D Print Job</option>
+              <option value="Multiple / Other Custom Idea">Multiple Items / Other Custom Idea</option>
+            </select>
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <div>
+            <label for="message">Customization &amp; Project Details</label>
+            <textarea id="message" name="message" placeholder="Share character name, class, colors, dimensions, or gift details..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Custom Inquiry</button>
         </form>
       </div>
     </section>
@@ -678,8 +1284,123 @@
        FOOTER
   ================================================================== -->
   <footer>
-    <p>&copy; 2026 Silly Goose Woodworking. All rights reserved. Handcrafted &amp; Laser Engraved.</p>
+    <p>&copy; 2026 Silly Goose Woodworking. All rights reserved. Custom Laser Engravings, Woodwork &amp; 3D Prints.</p>
   </footer>
+
+  <!-- =================================================================
+       INTERACTIVE CAROUSEL, FILTERING & INQUIRY PRE-FILL SCRIPT
+  ================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Carousels on every card
+      const carousels = document.querySelectorAll('.carousel');
+
+      carousels.forEach((carousel) => {
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const prevBtn = carousel.querySelector('.carousel-btn.prev');
+        const nextBtn = carousel.querySelector('.carousel-btn.next');
+        const dotsContainer = carousel.querySelector('.carousel-dots');
+        let currentIndex = 0;
+        let autoPlayTimer = null;
+
+        if (slides.length <= 1) {
+          carousel.classList.add('single-slide');
+          return;
+        }
+
+        // Build indicator dots based on slide count
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `View photo ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            goToSlide(idx);
+            resetAutoPlay();
+          });
+          dotsContainer.appendChild(dot);
+        });
+
+        const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+        function goToSlide(index) {
+          slides[currentIndex].classList.remove('active');
+          dots[currentIndex].classList.remove('active');
+          currentIndex = (index + slides.length) % slides.length;
+          slides[currentIndex].classList.add('active');
+          dots[currentIndex].classList.add('active');
+        }
+
+        prevBtn.addEventListener('click', () => {
+          goToSlide(currentIndex - 1);
+          resetAutoPlay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          goToSlide(currentIndex + 1);
+          resetAutoPlay();
+        });
+
+        // 15-second auto-rotation that pauses on hover
+        function startAutoPlay() {
+          if (carousel.dataset.autoplay === 'true') {
+            autoPlayTimer = setInterval(() => {
+              goToSlide(currentIndex + 1);
+            }, 15000);
+          }
+        }
+
+        function resetAutoPlay() {
+          clearInterval(autoPlayTimer);
+          startAutoPlay();
+        }
+
+        carousel.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
+        carousel.addEventListener('mouseleave', () => startAutoPlay());
+
+        startAutoPlay();
+      });
+
+      // 2. Category Filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            const categories = card.dataset.category || '';
+            if (filter === 'all' || categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Pre-select product dropdown when clicking "Customize & Inquire" on a card
+      const inquireButtons = document.querySelectorAll('.inquire-btn');
+      const productSelect = document.getElementById('product');
+
+      inquireButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const itemName = btn.dataset.item;
+          if (productSelect && itemName) {
+            for (let i = 0; i < productSelect.options.length; i++) {
+              if (productSelect.options[i].value === itemName) {
+                productSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
